@@ -1,0 +1,30 @@
+name: Suggestion
+description: Propose a new algorithm, experiment or improvement.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of suggestion
+      options:
+        - New algorithm / notebook
+        - New experiment in an existing notebook
+        - Better explanation or visualization
+        - Tooling / developer experience
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What would you like to see, and why would it help someone learning the topic?
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Papers, books, or articles that support the suggestion.

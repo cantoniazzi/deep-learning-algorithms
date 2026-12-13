@@ -1,0 +1,51 @@
+name: Bug or mistake
+description: Something is wrong — code, math, explanation or setup.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this! Mistakes in explanations or equations are just as welcome as code bugs.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Notebook explanation / math
+        - Notebook code or outputs
+        - Implementation in src/dlab
+        - Setup (local, Docker, dependencies)
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: File and section
+      placeholder: notebooks/01_perceptron.ipynb — section 2, convergence theorem
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong?
+      description: What you expected vs. what you found. Include error messages, equations or references if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce (if applicable)
+      placeholder: |
+        1. make install
+        2. make test-notebooks
+        3. ...
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (if applicable)
+      placeholder: macOS 15, Python 3.12, local / Docker
