@@ -1,0 +1,16 @@
+services:
+  lab:
+    build:
+      context: .
+      args:
+        LOCAL_UID: ${LOCAL_UID:-1000}
+    image: dlab:latest
+    # Bound to localhost only: JupyterLab is not reachable from other machines.
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      - .:/workspace
+    # Set JUPYTER_TOKEN to require a token; empty (default) means no login.
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      --IdentityProvider.token=${JUPYTER_TOKEN:-}

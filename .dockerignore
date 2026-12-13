@@ -1,0 +1,16 @@
+# Only pyproject.toml, README.md and src/ are copied into the image;
+# everything else is bind-mounted at runtime.
+.git/
+.venv/
+venv/
+**/__pycache__/
+**/.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/
+notebooks/
+tests/
+docs/
+.claude/
+.github/
