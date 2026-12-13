@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make test)",
+      "Bash(make test-notebooks)",
+      "Bash(make lint)",
+      "Bash(make format)",
+      "Bash(make check)",
+      "Bash(.venv/bin/pytest:*)",
+      "Bash(.venv/bin/ruff:*)",
+      "Bash(.venv/bin/jupyter nbconvert:*)"
+    ]
+  }
+}
